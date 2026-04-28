@@ -1,13 +1,39 @@
-{\rtf1\ansi\ansicpg1251\cocoartf2709
-\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
-{\colortbl;\red255\green255\blue255;}
-{\*\expandedcolortbl;;}
-\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
-\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+from PIL import Image
 
-\f0\fs24 \cf0 from PIL import Image\
-\
-\
-image= Image.open ("example.jpg")\
-rotated_image =image.rotated(45)\
-rotated_image.save("rotated.jpg")}
+
+image = Image.open ("monro.jpg")
+print(image.mode)
+red, green, blue = image.split()
+
+
+red.save("red.jpg")
+green.save("green.jpg")
+blue.save("blue.jpg")
+
+
+image = Image.open ("red.jpg")                                     
+coordinates = (200, 0, image.width, image.height)  
+cropped = image.crop (coordinates) 
+cropped.save ("red_cropped.jpg")
+
+image = Image.open ("red.jpg")
+coordinates = (100, 0, image.width-100, image.height) 
+crroped = image.crop (coordinates)
+crroped.save ("red_mid.jpg")
+
+image1 = Image.open ("red_cropped.jpg")
+image2 = Image.open ("red_mid.jpg")
+image3 = Image.blend (image1,image2,0.5)
+image3.save ("blendmonro.jpg")
+
+
+
+image = Image.open ("blue.jpg")
+coordinates = (0, 0, image.width - 200, image.height )
+cropped = image.crop (coordinates)
+cropped.save ("blue_cropped.jpg")
+
+image = Image.open ("blue.jpg")
+coordinates = (100, 0, image.width-100, image.height) 
+crroped = image.crop (coordinates)
+crroped.save ("blue_mid.jpg")
